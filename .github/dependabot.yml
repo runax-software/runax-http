@@ -28,6 +28,13 @@ updates:
       # drops support for older SDKs (today: the .NET 8 SDK's Roslyn 4.8). Raise it by hand,
       # as a decision about the supported SDK floor.
       - dependency-name: "Microsoft.CodeAnalysis.CSharp"
+      # Microsoft.Extensions.* majors track a .NET release and drop older target frameworks
+      # (11.0.0 rejects net8.0/net9.0, which we still ship). Take a major by hand, as a decision
+      # about the supported TFMs; minors and patches still flow.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Diagnostics.DiagnosticSource"
+        update-types: ["version-update:semver-major"]
 
   # Actions used by the workflows and the composite build action.
   - package-ecosystem: github-actions
